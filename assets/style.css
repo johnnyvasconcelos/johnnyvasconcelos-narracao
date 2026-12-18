@@ -1,0 +1,158 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+@font-face {
+  font-family: "Poppins";
+  src: url("./fonts/Poppins-Regular.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Poppins";
+  src: url("./fonts/Poppins-Bold.ttf") format("truetype");
+  font-weight: bold;
+  font-style: normal;
+}
+
+body {
+  background-color: #171723;
+  font-family: "Poppins", sans-serif;
+}
+
+.container {
+  max-width: 1220px;
+  width: 92%;
+  padding: 0 5px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+}
+
+.header {
+  background-image: url("./images/header.webp");
+  background-size: cover;
+  background-position: center;
+  height: 550px;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+}
+
+.header::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: #2d2d4b49;
+  z-index: 80;
+}
+
+h1 {
+  color: #fff;
+  font-size: 4.4rem;
+  z-index: 100;
+  font-weight: 700;
+  position: relative;
+}
+
+h1 span {
+  color: #933bf2;
+}
+
+.header__content {
+  max-width: 800px;
+  z-index: 100;
+}
+
+.header__content p {
+  font-size: 23px;
+  color: #cac9d7;
+  font-weight: 500;
+  max-width: 400px;
+}
+
+.header__content h2 {
+  font-size: 28px;
+  color: #cac9d7;
+  font-weight: 500;
+  margin: 15px 0;
+}
+
+.navbar {
+  height: 100px;
+  border-bottom: 2px solid #272d51;
+}
+
+.navbar .container {
+  align-items: center;
+  height: 100%;
+}
+
+.navbar img {
+  max-width: 350px;
+}
+
+.navbar ul {
+  display: flex;
+  list-style: none;
+  gap: 40px;
+}
+
+.navbar ul li a {
+  color: #bebbd8;
+  text-decoration: none;
+  font-size: 1.2rem;
+  transition: all 0.3s ease-in-out;
+  font-weight: 600;
+}
+
+.navbar ul li a:hover {
+  color: #8865e7;
+}
+
+.btn {
+  background-color: #4c36cb;
+  border-radius: 50px;
+  transition: 0.3s all ease-in-out;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  max-width: 320px;
+  padding: 25px;
+  position: relative;
+  z-index: 120;
+  white-space: nowrap;
+  font-weight: 500;
+  font-size: 20px;
+  text-decoration: none;
+  color: white;
+  margin-top: 40px;
+  width: auto;
+  gap: 15px;
+}
+
+.btn img {
+  max-width: 30px;
+}
+
+.btn:hover {
+  background-color: #8865e7;
+}
+
+.arrow-down {
+  max-width: 70px;
+  position: absolute;
+  bottom: 25px;
+  left: 50%;
+  transform: translateX(-50%);
+  cursor: pointer;
+  z-index: 100;
+}
