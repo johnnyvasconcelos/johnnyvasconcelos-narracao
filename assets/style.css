@@ -23,6 +23,18 @@ body {
   font-family: "Poppins", sans-serif;
 }
 
+figure figcaption {
+  display: none;
+}
+
+ul {
+  list-style: none;
+}
+
+a {
+  text-decoration: none;
+}
+
 .container {
   max-width: 1220px;
   width: 92%;
@@ -145,6 +157,7 @@ h1 span {
 
 .btn:hover {
   background-color: #8865e7;
+  transform: scale(110%);
 }
 
 .arrow-down {
@@ -155,4 +168,132 @@ h1 span {
   transform: translateX(-50%);
   cursor: pointer;
   z-index: 100;
+}
+
+.demos {
+  padding: 35px 0;
+  background-color: #11111d;
+}
+
+.demos__title {
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+
+.demos__title-image {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+}
+
+.demos__title-image img {
+  width: 50px;
+}
+
+.demos__title p {
+  font-size: 20px;
+  color: #cac9d7;
+  font-weight: 500;
+  text-align: center;
+}
+
+.demos .container {
+  justify-content: center;
+  flex-direction: column;
+}
+
+h2 {
+  color: white;
+  font-size: 40px;
+}
+
+.demos__grid {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  margin-top: 20px;
+}
+
+.demos__element {
+  border: 3px solid #282834;
+  border-radius: 30px;
+  background-color: #1c1c28;
+  overflow: hidden;
+  display: flex;
+  gap: 30px;
+}
+
+.demos__element img {
+  height: 100%;
+  width: 210px;
+  border-radius: 30px;
+}
+
+.demos__content {
+  padding: 15px 0;
+  width: 100%;
+  padding-right: 20px;
+}
+
+.demos__content h3 {
+  color: white;
+  font-size: 20px;
+  font-weight: 400;
+}
+
+.demos__content p {
+  font-size: 16px;
+  color: #cac9d7;
+  font-weight: 500;
+}
+
+.demos__audio {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  transform: translateY(10px);
+  width: 100%;
+}
+
+.play-button {
+  border: 1px solid #8865e7;
+  background-color: #000005;
+  border-radius: 50%;
+  width: 50px;
+  height: 50px;
+  min-width: 50px;
+  min-height: 50px;
+  cursor: pointer;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.play-button:hover {
+  background-color: #191922;
+}
+
+.play-button img {
+  width: 18px;
+  height: 33px;
+}
+
+.demos__bar {
+  background-color: #4b495e;
+  height: 10px;
+  border-radius: 50px;
+  width: 100%;
+}
+
+.demos__volume {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.demos__volume img {
+  width: 20px;
 }
