@@ -54,6 +54,7 @@ a {
   width: 100%;
   position: relative;
   overflow: hidden;
+  border-bottom: 2px solid #272d51;
 }
 
 .header::after {
@@ -101,6 +102,58 @@ h1 span {
 .navbar {
   height: 100px;
   border-bottom: 2px solid #272d51;
+  position: relative;
+  z-index: 200;
+  background-color: #171723;
+}
+
+/* botão hambúrguer: escondido no desktop */
+.navbar__toggle {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+  width: 44px;
+  height: 44px;
+  padding: 10px;
+  background: transparent;
+  border: 1px solid #272d51;
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+.navbar__toggle span {
+  display: block;
+  width: 100%;
+  height: 2px;
+  background-color: #bebbd8;
+  border-radius: 2px;
+  transition:
+    transform 0.3s ease-in-out,
+    opacity 0.2s ease-in-out;
+}
+
+.navbar__toggle:hover span {
+  background-color: #8865e7;
+}
+
+.navbar__toggle:focus-visible,
+.play-button:focus-visible,
+.btn:focus-visible {
+  outline: 2px solid #8865e7;
+  outline-offset: 3px;
+}
+
+.navbar--open .navbar__toggle span:nth-child(1) {
+  transform: translateY(8px) rotate(45deg);
+}
+
+.navbar--open .navbar__toggle span:nth-child(2) {
+  opacity: 0;
+}
+
+.navbar--open .navbar__toggle span:nth-child(3) {
+  transform: translateY(-8px) rotate(-45deg);
 }
 
 .navbar .container {
@@ -314,4 +367,348 @@ h2 {
 
 .demos__time {
   white-space: nowrap;
+}
+
+.footer {
+  padding: 45px 0;
+  color: white;
+  margin-top: 30px;
+  background-image: url("./images/waves.webp");
+  background-size: contain;
+  background-position: bottom right;
+  background-repeat: no-repeat;
+}
+
+.footer ul {
+  margin-top: 20px;
+}
+
+.footer ul li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 20px;
+}
+
+.footer ul img {
+  width: 24px;
+}
+
+.footer h3 {
+  font-size: 30px;
+}
+
+.footer__diferencials {
+  border-right: 2px solid #5c5a70;
+  padding-right: 20px;
+  width: 35%;
+}
+
+.footer__cta {
+  padding-left: 40px;
+  width: 65%;
+}
+
+.footer__cta p {
+  font-size: 20px;
+  color: #cac9d7;
+  font-weight: 500;
+}
+
+/* =========================================
+   RESPONSIVO
+   ========================================= */
+
+/* ---------- Tablet / notebook pequeno ---------- */
+@media (max-width: 1024px) {
+  h1 {
+    font-size: 3.4rem;
+  }
+
+  h2 {
+    font-size: 34px;
+  }
+
+  .navbar img {
+    max-width: 280px;
+  }
+
+  .navbar ul {
+    gap: 28px;
+  }
+
+  .footer__diferencials {
+    width: 40%;
+  }
+
+  .footer__cta {
+    width: 60%;
+    padding-left: 30px;
+  }
+}
+
+/* ---------- Mobile / tablet vertical ---------- */
+@media (max-width: 768px) {
+  /* navbar + menu hambúrguer */
+  .navbar {
+    height: 80px;
+  }
+
+  .navbar img {
+    max-width: 200px;
+  }
+
+  .navbar__toggle {
+    display: flex;
+  }
+
+  .navbar__menu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    flex-direction: column;
+    gap: 0;
+    background-color: #171723;
+    border-bottom: 2px solid #272d51;
+    max-height: 0;
+    overflow: hidden;
+    visibility: hidden;
+    transition:
+      max-height 0.35s ease-in-out,
+      visibility 0.35s;
+  }
+
+  .navbar--open .navbar__menu {
+    max-height: 380px;
+    visibility: visible;
+  }
+
+  .navbar__menu li a {
+    display: block;
+    padding: 18px 4%;
+    border-top: 1px solid #272d51;
+    font-size: 1.1rem;
+  }
+
+  .navbar__menu li a:hover {
+    background-color: #1c1c28;
+  }
+
+  /* header */
+  .header {
+    height: auto;
+    min-height: 480px;
+    padding: 60px 0 110px;
+  }
+
+  h1 {
+    font-size: 2.8rem;
+  }
+
+  .header__content h2 {
+    font-size: 22px;
+  }
+
+  .header__content p {
+    font-size: 18px;
+    max-width: 100%;
+  }
+
+  .btn {
+    font-size: 18px;
+    padding: 18px 24px;
+    margin-top: 30px;
+  }
+
+  .btn:hover {
+    transform: scale(105%);
+  }
+
+  .arrow-down {
+    max-width: 50px;
+    bottom: 15px;
+  }
+
+  /* demos */
+  .demos__title-image img {
+    width: 40px;
+  }
+
+  h2 {
+    font-size: 30px;
+  }
+
+  .demos__title p {
+    font-size: 17px;
+  }
+
+  .demos__element {
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .demos__image {
+    width: 100%;
+  }
+
+  .demos__element img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 0;
+    display: block;
+  }
+
+  .demos__content {
+    padding: 20px;
+  }
+
+  /* player: play + tempo + volume na 1ª linha, barra na 2ª */
+  .demos__audio {
+    flex-wrap: wrap;
+    gap: 14px 15px;
+    transform: none;
+    margin-top: 15px;
+  }
+
+  .demos__time {
+    order: 2;
+    font-size: 14px;
+    color: #cac9d7;
+  }
+
+  .play-button {
+    order: 1;
+  }
+
+  .demos__volume {
+    order: 3;
+    margin-left: auto;
+  }
+  .demos__volume input {
+    width: 90px;
+  }
+
+  .demos__bar {
+    order: 4;
+    flex-basis: 100%;
+    height: 12px;
+  }
+
+  /* footer */
+  .footer {
+    background-size: 80%;
+  }
+
+  .footer .container {
+    flex-direction: column;
+    gap: 35px;
+  }
+
+  .footer__diferencials {
+    width: 100%;
+    border-right: none;
+    border-bottom: 2px solid #5c5a70;
+    padding-right: 0;
+    padding-bottom: 30px;
+  }
+
+  .footer__cta {
+    width: 100%;
+    padding-left: 0;
+  }
+
+  .footer h3 {
+    font-size: 26px;
+  }
+
+  .footer ul li,
+  .footer__cta p {
+    font-size: 18px;
+  }
+
+  .demos__volume img {
+    width: 20px;
+    height: 20px;
+  }
+
+  .play-button img {
+    width: 20px;
+    height: 26px;
+  }
+}
+
+/* ---------- Celulares pequenos ---------- */
+@media (max-width: 480px) {
+  .navbar img {
+    max-width: 160px;
+  }
+
+  .header {
+    min-height: 440px;
+    padding: 50px 0 100px;
+  }
+
+  h1 {
+    font-size: 2.3rem;
+  }
+
+  .header__content h2 {
+    font-size: 19px;
+  }
+
+  .header__content p {
+    font-size: 16px;
+  }
+
+  .btn {
+    width: 100%;
+    max-width: 100%;
+    font-size: 17px;
+  }
+
+  h2 {
+    font-size: 26px;
+  }
+
+  .demos__title-image {
+    gap: 12px;
+  }
+
+  .demos__element {
+    border-radius: 22px;
+  }
+
+  .demos__element img {
+    height: 170px;
+  }
+
+  .demos__content h3 {
+    font-size: 18px;
+  }
+
+  .demos__content p {
+    font-size: 15px;
+  }
+
+  .footer h3 {
+    font-size: 22px;
+  }
+
+  .demos__volume img {
+    width: 20px;
+    height: 20px;
+  }
+
+  .play-button img {
+    width: 20px;
+    height: 26px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
 }

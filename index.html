@@ -26,9 +26,20 @@
             class="logo"
           />
         </a>
-        <ul>
+        <button
+          class="navbar__toggle"
+          type="button"
+          aria-label="Abrir menu"
+          aria-expanded="false"
+          aria-controls="menu"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+        <ul id="menu" class="navbar__menu">
           <li><a href="./index.html">Início</a></li>
-          <li><a href="#sobre">Demos</a></li>
+          <li><a href="#demos">Demos</a></li>
           <li><a href="#sobre">Sobre</a></li>
           <li><a href="#contato">Contato</a></li>
         </ul>
@@ -44,7 +55,7 @@
             Confira minhas demos e descubra como posso contribuir com seu
             projeto.
           </p>
-          <a class="btn" href="#sobre">
+          <a class="btn" href="#demos">
             <img
               src="./assets/images/play-circle.svg"
               alt="Ícone de reprodução"
@@ -60,7 +71,7 @@
       </div>
     </header>
     <!-- demos -->
-    <main class="demos">
+    <main class="demos" id="demos">
       <div class="container">
         <header class="demos__title">
           <div class="demos__title-image">
@@ -200,47 +211,41 @@
       </div>
     </main>
     <!-- footer -->
-    <footer class="footer">
+    <footer class="footer" id="contato">
       <div class="container">
         <div class="footer__diferencials">
           <h3>Meus Diferenciais</h3>
           <ul>
             <li>
-              <img src="./assets/check.webp" alt="check" /><span
+              <img src="./assets/images/check.svg" alt="check" /><span
                 >Voz versátil e envolvente</span
               >
             </li>
             <li>
-              <img src="./assets/check.webp" alt="check" /><span
+              <img src="./assets/images/check.svg" alt="check" /><span
                 >Boa dicção e interpretação</span
               >
             </li>
             <li>
-              <img src="./assets/check.webp" alt="check" /><span
+              <img src="./assets/images/check.svg" alt="check" /><span
                 >Compromisso com prazos</span
               >
             </li>
             <li>
-              <img src="./assets/check.webp" alt="check" /><span
+              <img src="./assets/images/check.svg" alt="check" /><span
                 >Qualidade e profissionalismo</span
               >
             </li>
           </ul>
         </div>
         <div class="footer__cta">
-          <h3>
-            <img alt="email" src="./assets/whatsapp.webp" />Vamos trabalhar
-            juntos?
-          </h3>
+          <h3>Vamos trabalhar juntos?</h3>
           <p>
             Entre em contato para solicitar uma demo personalizada ou tirar suas
             dúvidas sobre projetos.
           </p>
           <a class="btn" href="https://wa.me/5518997826451" target="_blank">
-            <img
-              src="./assets/images/whatsapp-icon.webp"
-              alt="Ícone do WhatsApp"
-            />
+            <img src="./assets/images/whatsapp.svg" alt="Ícone do WhatsApp" />
             <span>Fale comigo</span>
           </a>
         </div>

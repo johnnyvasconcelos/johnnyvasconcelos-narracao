@@ -69,3 +69,33 @@ players.forEach((player) => {
     audio.volume = volume.value;
   });
 });
+
+// menu hambúrguer (mobile)
+const toggle = document.querySelector(".navbar__toggle");
+const navbar = document.querySelector(".navbar");
+const menuLinks = document.querySelectorAll(".navbar__menu a");
+
+function setMenu(open) {
+  navbar.classList.toggle("navbar--open", open);
+  toggle.setAttribute("aria-expanded", open);
+  toggle.setAttribute("aria-label", open ? "Fechar menu" : "Abrir menu");
+}
+
+toggle.addEventListener("click", () => {
+  setMenu(!navbar.classList.contains("navbar--open"));
+});
+
+// fecha ao clicar em um link
+menuLinks.forEach((link) =>
+  link.addEventListener("click", () => setMenu(false)),
+);
+
+// fecha com Esc
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") setMenu(false);
+});
+
+// garante menu fechado ao voltar para desktop
+window.matchMedia("(min-width: 769px)").addEventListener("change", (e) => {
+  if (e.matches) setMenu(false);
+});
