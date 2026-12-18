@@ -234,7 +234,7 @@ h2 {
 .demos__content {
   padding: 15px 0;
   width: 100%;
-  padding-right: 20px;
+  padding-right: 30px;
 }
 
 .demos__content h3 {
@@ -296,4 +296,22 @@ h2 {
 
 .demos__volume img {
   width: 20px;
+}
+
+.demos__bar {
+  position: relative;
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.demos__progress {
+  height: 100%;
+  width: 0%;
+  background-color: #8865e7;
+  border-radius: 50px;
+  pointer-events: none; /* o clique vai pra .demos__bar */
+}
+
+.demos__time {
+  white-space: nowrap;
 }
